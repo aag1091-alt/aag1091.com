@@ -1,0 +1,42 @@
+title: aag1091.com
+tagline: Playground for experiments
+description: Experiment index and descriptions. Each experiment runs on its own subdomain.
+baseurl: ""
+url: "https://www.aag1091.com"
+
+# Subdomain base for experiment links (e.g. tik-tokenizer.aag1091.com)
+subdomain_base: "aag1091.com"
+
+# Color theme (CSS): white | off-white | light-gray | sepia | soft-blue | dark
+color_theme: sepia
+
+author:
+  name: Avinash Gosavi
+  username: aag1091
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: "highlight"
+    span:
+      line_numbers: false
+
+highlighter: rouge
+
+# Experiments collection: each file describes one experiment and links to its subdomain
+collections:
+  experiments:
+    output: true
+    permalink: /experiment/:name/
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+  - jekyll-seo-tag
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md

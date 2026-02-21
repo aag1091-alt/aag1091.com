@@ -1,0 +1,30 @@
+---
+layout: default
+---
+
+<div class="home">
+  <section class="hero">
+    <h1 class="hero-title">{{ site.title }}</h1>
+    <p class="hero-tagline">{{ site.tagline }}</p>
+  </section>
+
+  <section class="recent-posts">
+    <h2>Recent Experiments</h2>
+    <ul class="post-list">
+      {% assign sorted = site.experiments | sort: 'date' %}
+      {% for exp in sorted reversed limit: 5 %}
+      <li class="post-list-item">
+        <a href="{{ exp.url | relative_url }}">{{ exp.title }}</a>
+        <div class="post-list-meta">
+          {% if exp.subdomain %}
+          <a href="https://{{ exp.subdomain }}.{{ site.subdomain_base }}" class="experiment-link" target="_blank" rel="noopener">→ {{ exp.subdomain }}.{{ site.subdomain_base }}</a>
+          {% endif %}
+          <time datetime="{{ exp.date | date_to_xmlschema }}">{{ exp.date | date: "%b %d, %Y" }}</time>
+        </div>
+        <p class="post-list-excerpt">{{ exp.excerpt | strip_html | truncate: 200 }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="all-posts-link"><a href="{{ '/experiments' | relative_url }}">All Experiments →</a></p>
+  </section>
+</div>
