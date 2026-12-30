@@ -6,7 +6,7 @@ permalink: /experiments/
 
 <div class="blog-page">
   <h1>All Experiments</h1>
-  <p class="page-lead">Each experiment is described here and runs on its own subdomain when deployed.</p>
+  <p class="page-lead">Select a title for project notes or a web address to open the live project.</p>
 
   <div id="search" class="search-box" role="search">
     <label for="experiment-search" class="visually-hidden">Search experiments</label>
@@ -14,19 +14,7 @@ permalink: /experiments/
   </div>
 
   <ul id="experiment-list" class="post-list blog-list">
-    {% assign sorted = site.experiments | sort: 'date' | reverse %}
-    {% for exp in sorted %}
-    <li class="post-list-item blog-list-item" data-title="{{ exp.title | downcase }}" data-excerpt="{{ exp.excerpt | strip_html | downcase }}">
-      <a href="{{ exp.url | relative_url }}">{{ exp.title }}</a>
-      <div class="post-list-meta">
-        {% if exp.subdomain %}
-        <a href="https://{{ exp.subdomain }}.{{ site.subdomain_base }}" class="experiment-link" target="_blank" rel="noopener">→ {{ exp.subdomain }}.{{ site.subdomain_base }}</a>
-        {% endif %}
-        <time datetime="{{ exp.date | date_to_xmlschema }}">{{ exp.date | date: "%b %d, %Y" }}</time>
-      </div>
-      <p class="post-list-excerpt">{{ exp.excerpt | strip_html | truncate: 200 }}</p>
-    </li>
-    {% endfor %}
+    {% include experiment-list.html %}
   </ul>
 
   <p id="no-results" class="no-results" hidden>No experiments match your search.</p>
@@ -46,7 +34,8 @@ permalink: /experiments/
     items.forEach(function(item) {
       var title = (item.getAttribute('data-title') || '');
       var excerpt = (item.getAttribute('data-excerpt') || '');
-      var show = !q || title.indexOf(q) !== -1 || excerpt.indexOf(q) !== -1;
+      var host = item.querySelector(".experiment-link");
+      var show = !q || (host && host.hostname.indexOf(q) !== -1) || title.indexOf(q) !== -1 || excerpt.indexOf(q) !== -1;
       item.style.display = show ? '' : 'none';
       if (show) visible++;
     });

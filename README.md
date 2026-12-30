@@ -4,7 +4,7 @@ A Jekyll site that **describes** each experiment and **links** to live apps on s
 
 ## Structure
 
-- **Home** — recent experiments and link to full list.
+- **Home** — all experiments, newest first.
 - **Experiments** — searchable list; each item links to:
   - A page on this site (description, tech, notes),
   - The live app at `https://{subdomain}.aag1091.com` when deployed.
@@ -20,6 +20,8 @@ date: 2025-02-21
 ---
 ```
 
+Omit `subdomain` for a notebook without a live demo. Both lists use the same collection and shared template.
+
 Content below the front matter is the description (Markdown).
 
 ## Local development
@@ -31,12 +33,6 @@ bundle exec jekyll serve
 
 Open http://localhost:4000.
 
-## Hosting (not decided yet)
+## Hosting
 
-- **This repo (www / root):** Any static host works: GitHub Pages, Netlify, Vercel, Cloudflare Pages. Point the root domain (e.g. `www.aag1091.com` or `aag1091.com`) here.
-- **Subdomains (each experiment):** Options when you’re ready:
-  - **Vercel / Netlify:** One repo per experiment, or a monorepo with one project per subdomain; configure custom subdomains in DNS and in the host dashboard.
-  - **GitHub Pages:** Separate repo per experiment, each with a CNAME like `tik-tokenizer.aag1091.com`.
-  - **Single app with paths:** Alternatively, you could serve experiments as paths (e.g. `www.aag1091.com/tik-tokenizer`) from one app and skip subdomains until you need them.
-
-This repo stays as the “directory” of experiments; where you host each app is independent.
+Pushing to main builds and deploys the directory to GitHub Pages. Project subdomains deploy separately.

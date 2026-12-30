@@ -1,23 +1,12 @@
 ---
 layout: experiment
-title: "Tik Tokenizer (LLM Playground)"
-subdomain: tik-tokenizer
+title: Tik Tokenizer (LLM Playground)
+status: Notebook only
 date: 2025-12-14
 ---
 
-A small playground to explore tokenization and decoding with GPT-style models. Based on the LLM Playground idea from AI engineering projects: tokenize text, inspect token IDs, and try different decoding strategies.
+I built this notebook to see how a GPT-style model breaks text into tokens and how its answers change when I adjust the decoding settings.
 
-**Tech:** Hugging Face Transformers, Jupyter/local or Colab. The live app will be hosted at **tik-tokenizer.aag1091.com** when deployed.
+Start with a short sentence and inspect the token IDs. Then try the same prompt with different temperature and top-k settings.
 
----
-
-## What it does
-
-- Tokenize raw text and see token IDs (e.g. with GPT-2 tokenizer).
-- Experiment with temperature, top-k, and other decoding settings.
-- Compare completion vs instruction-tuned behavior.
-
-## Links
-
-- **Try it:** [tik-tokenizer.aag1091.com](https://tik-tokenizer.aag1091.com) *(subdomain; deploy when ready)*
-- **Source:** Local project under `ai-eng-projects-2/project_1` (notebook + env).
+The web demo at `tik-tokenizer.aag1091.com` is offline. You can still [open the notebook on GitHub](https://github.com/aag1091-alt/ai-eng-projects-2/blob/main/project_1/lm_playground.ipynb).
